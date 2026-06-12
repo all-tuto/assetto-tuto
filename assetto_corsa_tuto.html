@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AC Setup — Guide Mods Assetto Corsa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;600;700;900&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --red: #E8001A;
+    --red-dim: #9B0012;
+    --black: #080808;
+    --carbon: #111111;
+    --panel: #161616;
+    --border: #2a2a2a;
+    --chrome: #6a6a6a;
+    --white: #F0EDE8;
+    --muted: #888;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── START LIGHTS ── */
+  #startlights {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    padding: 18px;
+    pointer-events: none;
+  }
+  .light {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: #1a0000;
+    border: 2px solid #3a0000;
+    transition: background 0.1s, box-shadow 0.1s;
+  }
+  .light.on {
+    background: var(--red);
+    box-shadow: 0 0 12px var(--red), 0 0 30px #ff004488;
+  }
+  .light.off {
+    background: #080808;
+    border-color: #1a1a1a;
+    box-shadow: none;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; width: 100%;
+    z-index: 100;
+    padding: 0 40px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(8,8,8,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Exo 2', sans-serif;
+    font-weight: 900;
+    font-size: 18px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--white);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--red); }
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+  .nav-links a {
+    color: var(--chrome);
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--white); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 100px 60px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-track {
+    position: absolute;
+    inset: 0;
+    background:
+      repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 60px,
+        rgba(232,0,26,0.03) 60px,
+        rgba(232,0,26,0.03) 61px
+      ),
+      repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 60px,
+        rgba(255,255,255,0.015) 60px,
+        rgba(255,255,255,0.015) 61px
+      );
+    z-index: 0;
+  }
+  /* speed lines */
+  .hero-track::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(105deg,
+      transparent 0%,
+      transparent 30%,
+      rgba(232,0,26,0.06) 50%,
+      transparent 70%
+    );
+    animation: speedline 4s ease-in-out infinite alternate;
+  }
+  @keyframes speedline {
+    from { opacity: 0.4; transform: skewX(-2deg) translateX(-20px); }
+    to   { opacity: 1;   transform: skewX(-2deg) translateX(20px); }
+  }
+
+  .hero-content { position: relative; z-index: 1; max-width: 780px; }
+  .hero-eyebrow {
+    font-family: 'Exo 2', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: block;
+    width: 32px; height: 2px;
+    background: var(--red);
+  }
+  h1 {
+    font-family: 'Exo 2', sans-serif;
+    font-size: clamp(46px, 8vw, 96px);
+    font-weight: 900;
+    line-height: 0.92;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+    margin-bottom: 28px;
+  }
+  h1 em {
+    font-style: normal;
+    color: var(--red);
+    display: block;
+  }
+  .hero-sub {
+    font-size: 16px;
+    color: var(--chrome);
+    max-width: 480px;
+    margin-bottom: 44px;
+    font-weight: 300;
+  }
+  .hero-ctas {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .btn-primary {
+    background: var(--red);
+    color: var(--white);
+    padding: 14px 32px;
+    font-family: 'Exo 2', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: background 0.2s, transform 0.15s;
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+  }
+  .btn-primary:hover { background: #ff1a30; transform: translateY(-2px); }
+  .btn-secondary {
+    background: transparent;
+    color: var(--white);
+    padding: 14px 32px;
+    font-family: 'Exo 2', sans-serif;
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 1px solid var(--border);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: border-color 0.2s, color 0.2s;
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+  }
+  .btn-secondary:hover { border-color: var(--chrome); color: var(--white); }
+
+  /* ── SECTION LAYOUT ── */
+  section {
+    padding: 80px 60px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .section-label {
+    font-family: 'Exo 2', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-label::before {
+    content: '';
+    display: block;
+    width: 24px; height: 2px;
+    background: var(--red);
+  }
+  h2 {
+    font-family: 'Exo 2', sans-serif;
+    font-size: clamp(28px, 4vw, 46px);
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    margin-bottom: 40px;
+    line-height: 1;
+  }
+  .divider {
+    border: none;
+    height: 1px;
+    background: var(--border);
+    margin: 0 60px;
+  }
+
+  /* ── TUTO PRINCIPAL ── */
+  .tuto-main {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--red);
+    padding: 40px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+    margin-bottom: 32px;
+    clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%);
+  }
+  .tuto-badge {
+    display: inline-block;
+    background: var(--red);
+    color: var(--white);
+    font-family: 'Exo 2', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    margin-bottom: 16px;
+  }
+  .tuto-main h3 {
+    font-family: 'Exo 2', sans-serif;
+    font-size: 26px;
+    font-weight: 800;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    line-height: 1.1;
+  }
+  .tuto-main p {
+    color: var(--chrome);
+    font-size: 14px;
+    margin-bottom: 24px;
+    font-weight: 300;
+  }
+  .yt-embed {
+    position: relative;
+    padding-bottom: 56.25%;
+    height: 0;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .yt-embed iframe {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+  }
+
+  /* ── VIDEO CARDS ── */
+  .video-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+  }
+  .video-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 0;
+    overflow: hidden;
+    transition: border-color 0.2s, transform 0.2s;
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
+  }
+  .video-card:hover { border-color: var(--red-dim); transform: translateY(-4px); }
+  .video-card .yt-thumb {
+    position: relative;
+    padding-bottom: 56.25%;
+    overflow: hidden;
+  }
+  .video-card .yt-thumb iframe {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+  }
+  .video-card-body {
+    padding: 20px;
+  }
+  .video-card-body h4 {
+    font-family: 'Exo 2', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 6px;
+  }
+  .video-card-body p {
+    color: var(--chrome);
+    font-size: 13px;
+    font-weight: 300;
+  }
+
+  /* ── LINKS GRID ── */
+  .links-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+  .link-card {
+    background: var(--panel);
+    padding: 32px;
+    text-decoration: none;
+    color: var(--white);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transition: background 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .link-card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: var(--red);
+    transform: scaleY(0);
+    transition: transform 0.25s;
+  }
+  .link-card:hover { background: #1e1e1e; }
+  .link-card:hover::before { transform: scaleY(1); }
+  .link-icon {
+    font-size: 28px;
+    line-height: 1;
+  }
+  .link-card h3 {
+    font-family: 'Exo 2', sans-serif;
+    font-weight: 800;
+    font-size: 18px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .link-card p {
+    color: var(--chrome);
+    font-size: 13px;
+    font-weight: 300;
+    line-height: 1.5;
+  }
+  .link-arrow {
+    margin-top: auto;
+    font-family: 'Exo 2', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--red);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .link-arrow::after { content: '→'; font-size: 14px; }
+
+  /* ── STEPS ── */
+  .steps {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    border: 1px solid var(--border);
+  }
+  .step {
+    padding: 28px 32px;
+    border-bottom: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: 60px 1fr;
+    gap: 24px;
+    align-items: start;
+  }
+  .step:last-child { border-bottom: none; }
+  .step-num {
+    font-family: 'Exo 2', sans-serif;
+    font-size: 36px;
+    font-weight: 900;
+    color: var(--border);
+    line-height: 1;
+    transition: color 0.2s;
+  }
+  .step:hover .step-num { color: var(--red); }
+  .step-content h4 {
+    font-family: 'Exo 2', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    letter-spacing: 0.05em;
+  }
+  .step-content p {
+    color: var(--chrome);
+    font-size: 14px;
+    font-weight: 300;
+    line-height: 1.6;
+  }
+  .step-content a {
+    color: var(--red);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+  }
+  .step-content a:hover { text-decoration: underline; }
+
+  /* ── TIPS ── */
+  .tip-box {
+    background: rgba(232,0,26,0.06);
+    border: 1px solid rgba(232,0,26,0.2);
+    border-left: 3px solid var(--red);
+    padding: 20px 24px;
+    margin-top: 16px;
+    font-size: 14px;
+    color: #c0b8b8;
+  }
+  .tip-box strong { color: var(--red); font-family: 'Exo 2', sans-serif; }
+
+  /* ── FOOTER ── */
+  footer {
+    margin-top: 80px;
+    border-top: 1px solid var(--border);
+    padding: 32px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--chrome);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+  }
+  footer .footer-logo {
+    font-family: 'Exo 2', sans-serif;
+    font-weight: 900;
+    font-size: 14px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--white);
+  }
+  footer .footer-logo span { color: var(--red); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 0 20px; }
+    .nav-links { display: none; }
+    .hero { padding: 100px 24px 60px; }
+    section { padding: 60px 24px; }
+    .divider { margin: 0 24px; }
+    .tuto-main { grid-template-columns: 1fr; }
+    footer { padding: 24px; flex-direction: column; gap: 12px; text-align: center; }
+    .steps { }
+    .step { grid-template-columns: 44px 1fr; gap: 16px; padding: 20px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-track::after { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- START LIGHTS -->
+<div id="startlights">
+  <div class="light" id="l1"></div>
+  <div class="light" id="l2"></div>
+  <div class="light" id="l3"></div>
+  <div class="light" id="l4"></div>
+  <div class="light" id="l5"></div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">AC<span>.</span>Setup</a>
+  <ul class="nav-links">
+    <li><a href="#tuto">Tutoriel</a></li>
+    <li><a href="#ressources">Ressources</a></li>
+    <li><a href="#installation">Installation</a></li>
+    <li><a href="#videos">Vidéos</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-track"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Guide complet de modding</p>
+    <h1>Assetto<em>Corsa</em></h1>
+    <p class="hero-sub">Installe des mods, ajoute des circuits et des voitures en quelques minutes. Tout ce qu'il faut pour transformer ton jeu.</p>
+    <div class="hero-ctas">
+      <a href="#tuto" class="btn-primary">▶ Commencer le tuto</a>
+      <a href="#ressources" class="btn-secondary">Voir les ressources</a>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- RESSOURCES -->
+<section id="ressources">
+  <p class="section-label">Liens essentiels</p>
+  <h2>Ressources</h2>
+
+  <div class="links-grid">
+    <a href="https://www.assettoworld.com/" target="_blank" rel="noopener" class="link-card">
+      <div class="link-icon">🗺️</div>
+      <h3>Assetto World</h3>
+      <p>La référence pour télécharger des maps et des voitures moddées. Catalogue énorme, bien organisé.</p>
+      <span class="link-arrow">assettoworld.com</span>
+    </a>
+    <a href="https://ramosturbo.com/" target="_blank" rel="noopener" class="link-card">
+      <div class="link-icon">🚀</div>
+      <h3>Ramos Turbo</h3>
+      <p>Mods bonus — voitures et circuits spéciaux introuvables ailleurs. Qualité premium.</p>
+      <span class="link-arrow">ramosturbo.com</span>
+    </a>
+    <a href="https://www.assettocorsa.net/home-ac/" target="_blank" rel="noopener" class="link-card">
+      <div class="link-icon">🏁</div>
+      <h3>Site Officiel AC</h3>
+      <p>Le site officiel Assetto Corsa pour les news, mises à jour et contenus officiels.</p>
+      <span class="link-arrow">assettocorsa.net</span>
+    </a>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- TUTO PRINCIPAL -->
+<section id="tuto">
+  <p class="section-label">Vidéo principale</p>
+  <h2>Tuto Complet</h2>
+
+  <div class="tuto-main">
+    <div>
+      <span class="tuto-badge">⭐ Recommandé</span>
+      <h3>Guide d'installation<br>des mods</h3>
+      <p>Ce tutoriel couvre tout : installer Content Manager, ajouter des voitures, des circuits, configurer Custom Shaders Patch. La meilleure ressource pour débuter.</p>
+      <a href="https://youtu.be/Nd38dsF5TlE?si=Y4KcJDtbQMKHB2fh" target="_blank" rel="noopener" class="btn-primary">Ouvrir sur YouTube ↗</a>
+    </div>
+    <div class="yt-embed">
+      <iframe src="https://www.youtube.com/embed/Nd38dsF5TlE" title="Tuto complet Assetto Corsa mods" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- INSTALLATION STEPS -->
+<section id="installation">
+  <p class="section-label">Pas à pas</p>
+  <h2>Comment installer un mod</h2>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">01</div>
+      <div class="step-content">
+        <h4>Installe Content Manager</h4>
+        <p>Oublie le launcher de base — Content Manager est le launcher communautaire indispensable. Il gère les mods, les setups, les serveurs online et bien plus.<br><br>
+        <a href="https://acstuff.ru/app/" target="_blank" rel="noopener">→ Télécharger Content Manager</a></p>
+        <div class="tip-box"><strong>Tip :</strong> La version gratuite suffit amplement. La version Patreon débloque quelques features bonus mais n'est pas nécessaire.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <div class="step-content">
+        <h4>Installe Custom Shaders Patch (CSP)</h4>
+        <p>CSP améliore massivement les graphismes, la physique et la compatibilité des mods. La plupart des mods récents en ont besoin.</p>
+        <div class="tip-box"><strong>Tip :</strong> Depuis Content Manager → Settings → Custom Shaders Patch → installer la dernière version stable.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <div class="step-content">
+        <h4>Télécharge des mods sur Assetto World</h4>
+        <p>Va sur <a href="https://www.assettoworld.com/" target="_blank" rel="noopener">assettoworld.com</a>, choisis ta voiture ou ton circuit. Les fichiers sont en <code style="background:#222;padding:2px 6px;font-size:12px;">.zip</code> ou <code style="background:#222;padding:2px 6px;font-size:12px;">.7z</code>.</p>
+        <div class="tip-box"><strong>Astuce recherche :</strong> Filtre par "Most Downloaded" pour commencer avec les mods les mieux testés par la communauté.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">04</div>
+      <div class="step-content">
+        <h4>Installe via Content Manager</h4>
+        <p>Dans Content Manager, glisse-dépose le fichier zip directement ou utilise l'onglet <strong>Mods</strong> pour les installer. L'outil gère tout automatiquement.</p>
+        <div class="tip-box"><strong>Alternative manuelle :</strong> Les voitures vont dans <code style="background:#222;padding:2px 6px;font-size:12px;">...\steamapps\common\assettocorsa\content\cars</code> et les circuits dans <code style="background:#222;padding:2px 6px;font-size:12px;">...\content\tracks</code>.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">05</div>
+      <div class="step-content">
+        <h4>Lance et profite</h4>
+        <p>Démarre le jeu depuis Content Manager. Tes nouvelles voitures et circuits apparaissent directement dans le menu. Vérifie les mises à jour des mods régulièrement.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- AUTRES VIDEOS -->
+<section id="videos">
+  <p class="section-label">Aller plus loin</p>
+  <h2>Autres tutoriels</h2>
+
+  <div class="video-grid">
+    <div class="video-card">
+      <div class="yt-thumb">
+        <iframe src="https://www.youtube.com/embed/UGJE85A3XTE?start=23" title="Tutoriel Assetto Corsa" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+      </div>
+      <div class="video-card-body">
+        <h4>Setup & Configuration</h4>
+        <p>Optimise les paramètres graphiques et la configuration des contrôles pour la meilleure expérience possible.</p>
+      </div>
+    </div>
+    <div class="video-card">
+      <div class="yt-thumb">
+        <iframe src="https://www.youtube.com/embed/87R5A7GCOug?start=1" title="Tutoriel Assetto Corsa avancé" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+      </div>
+      <div class="video-card-body">
+        <h4>Mods Avancés</h4>
+        <p>Aller plus loin avec les mods visuels, les apps de télémétrie et les configurations online.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">AC<span>.</span>Setup</div>
+  <div>Guide non officiel — Assetto Corsa © Kunos Simulazioni</div>
+</footer>
+
+<!-- START LIGHTS ANIMATION -->
+<script>
+  const lights = [
+    document.getElementById('l1'),
+    document.getElementById('l2'),
+    document.getElementById('l3'),
+    document.getElementById('l4'),
+    document.getElementById('l5'),
+  ];
+
+  function runStartLights() {
+    let i = 0;
+    const onInterval = setInterval(() => {
+      if (i < lights.length) {
+        lights[i].classList.add('on');
+        i++;
+      } else {
+        clearInterval(onInterval);
+        // All lights on — brief pause then GO (all off)
+        setTimeout(() => {
+          lights.forEach(l => {
+            l.classList.remove('on');
+            l.classList.add('off');
+          });
+          // fade out the whole bar
+          setTimeout(() => {
+            document.getElementById('startlights').style.transition = 'opacity 0.6s';
+            document.getElementById('startlights').style.opacity = '0';
+            setTimeout(() => {
+              document.getElementById('startlights').style.display = 'none';
+            }, 700);
+          }, 400);
+        }, 700);
+      }
+    }, 300);
+  }
+
+  window.addEventListener('load', () => {
+    setTimeout(runStartLights, 400);
+  });
+</script>
+</body>
+</html>
